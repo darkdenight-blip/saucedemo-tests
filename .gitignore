@@ -2,6 +2,7 @@ target/
 .idea/
 *.iml
 *.log
+allure-results/
 # Maven
 pom.xml.tag
 pom.xml.releaseBackup
