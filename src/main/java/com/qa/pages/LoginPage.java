@@ -7,7 +7,7 @@ public class LoginPage {
     private final By usernameField = By.id("user-name");
     private final By passwordField = By.id("password");
     private final By loginButton = By.id("login-button");
-    private final By errorLoginText = By.xpath("//h3[text()='Epic sadface: Username and password do not match any user in this service']");
+    private final By errorLoginText = By.cssSelector("[data-test='error']");
 
     private WebDriver driver;
 

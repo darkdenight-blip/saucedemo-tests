@@ -37,9 +37,9 @@ public class LoginTest {
         LoginPage loginPage = new LoginPage (driver);
         driver.get("https://www.saucedemo.com/");
         loginPage.login("standard_user", "wrong_sauce");
-        String actualErrorText = loginPage.errorLoginMessage();
+
         Assertions.assertEquals("Epic sadface: Username and password do not match any user in this service",
-                actualErrorText,
+                loginPage.errorLoginMessage(),
                 "Текст ошибки не соответствует ТЗ!");
 
     }
