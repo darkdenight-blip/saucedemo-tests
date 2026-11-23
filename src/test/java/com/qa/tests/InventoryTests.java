@@ -9,6 +9,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
@@ -25,13 +29,30 @@ public class InventoryTests {
     }
 
     @Test
-    public void sortPriceLowToHigh()
+    public void sortPriceLowToHigh(){
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.dropdownSort("Price (low to high)");
+        List<Double> actualPrices = inventoryPage.getPrices();
+        List<Double> sortedPrices = new ArrayList<>(actualPrices);//Сохранение копии списка цен перед сортировкой
+        Collections.sort(sortedPrices);
+        Assertions.assertEquals(sortedPrices, actualPrices, "Цены на сайте не верно отсортированы по возрастанию!");
+    }
 
-
-
+    @Test
+    public void sortPriceHighToLow(){
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.dropdownSort("Price (high to low)");
+        List<Double> actualPrices = inventoryPage.getPrices();
+        List<Double> sortedPrices = new ArrayList<>(actualPrices);//Сохранение копии списка цен перед сортировкой
+        Collections.sort(sortedPrices, Collections.reverseOrder());
+        Assertions.assertEquals(sortedPrices, actualPrices, "Цены на сайте не верно отсортированы по убыванию!");
+    }
 
     @AfterEach
-
+    public void tearDown() {
+        // Закрываем браузер и убиваем процесс после каждого теста
+        Driver.closeDriver();
+    }
 
 
 }

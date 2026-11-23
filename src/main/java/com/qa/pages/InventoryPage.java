@@ -20,7 +20,6 @@ public class InventoryPage {
      * @param sortOption текст варианта сортировки (например, "Price (low to high)")
      */
     public void dropdownSort (String sortOption) {
-        //LoginPage loginPage = new LoginPage (driver);
         Select select = new Select (driver.findElement(sortDropdown));
         select.selectByVisibleText(sortOption);
     }
