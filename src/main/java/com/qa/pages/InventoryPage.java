@@ -11,8 +11,22 @@ public class InventoryPage {
     private WebDriver driver;
     public InventoryPage(WebDriver driver) {this.driver = driver;}
 
-    private final By sortDropdown = By.cssSelector(".product_sort_container");
-    private final By priceElements = By.cssSelector(".inventory_item_price");
+    private final By sortDropdown  = By.cssSelector("[data-test='product-sort-container']");
+    private final By priceElements = By.cssSelector("[data-test='inventory-item-price']");
+
+    private final By buttonAddToCart    = By.cssSelector(".btn_inventory");
+    private final By shoppingCartStatus = By.cssSelector("[data-test='shopping-cart-badge']");
+    private final By shoppingCartLink   = By.cssSelector("[data-test='shopping-cart-link']");
+
+    /**
+     * Добавляет первый доступный товар в корзину.
+     * Находит все кнопки "Add to cart" на странице,
+     * берет первую из списка и кликает по ней.
+     */
+    public void addToCartFirstProduct() {
+        List<WebElement> buttons = driver.findElements(buttonAddToCart);
+        buttons.get(0).click();
+    }
 
     /**
      * Выбирает вариант сортировки товаров из выпадающего списка по его отображаемому тексту.
@@ -20,7 +34,6 @@ public class InventoryPage {
      * @param sortOption текст варианта сортировки (например, "Price (low to high)")
      */
     public void dropdownSort (String sortOption) {
-        //LoginPage loginPage = new LoginPage (driver);
         Select select = new Select (driver.findElement(sortDropdown));
         select.selectByVisibleText(sortOption);
     }
