@@ -19,7 +19,13 @@ public class LoginTest {
         driver = Driver.getDriver();
     }
 
-    @Test
+    @AfterEach
+    public void tearDown() {
+        // Закрываем браузер и убиваем процесс после каждого теста
+        Driver.closeDriver();
+    }
+
+    @Test //task 1
     public void loginPositive() {
         LoginPage loginPage = new LoginPage (driver);
         driver.get("https://www.saucedemo.com/");
@@ -32,7 +38,7 @@ public class LoginTest {
                 "Попытка залогиниться не привела к странице https://www.saucedemo.com/inventory.html!");
     }
 
-    @Test
+    @Test //task 2
     public void loginInvalidPassword() {
         LoginPage loginPage = new LoginPage (driver);
         driver.get("https://www.saucedemo.com/");
@@ -42,12 +48,5 @@ public class LoginTest {
                 loginPage.errorLoginMessage(),
                 "Текст ошибки не соответствует ТЗ!");
 
-    }
-
-
-    @AfterEach
-    public void tearDown() {
-        // Закрываем браузер и убиваем процесс после каждого теста
-        Driver.closeDriver();
     }
 }
