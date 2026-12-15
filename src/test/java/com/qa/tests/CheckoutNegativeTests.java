@@ -39,7 +39,7 @@ public class CheckoutNegativeTests {
         Driver.closeDriver();
     }
 
-    @Test //Task 8
+    @Test //Task 8 (first name)
     public void checkoutNoFirstName() {
         Faker faker = new Faker();
         CheckoutPage checkoutPage = new CheckoutPage(driver);
@@ -58,4 +58,41 @@ public class CheckoutNegativeTests {
 
     }
 
+    @Test //Task 8 (last name)
+    public void checkoutNoLastName() {
+        Faker faker = new Faker();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.fillUserInfo(
+                faker.name().firstName(),
+                "",
+                faker.address().zipCode()
+        );
+        checkoutPage.clickContinue();
+
+        Assertions.assertEquals(
+                "Error: Last Name is required",
+                checkoutPage.getErrorMessage(),
+                "Ошибка валидации Second Name не отображается!"
+        );
+
+    }
+
+    @Test //Task 8 (zip code)
+    public void checkoutNoZip() {
+        Faker faker = new Faker();
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        checkoutPage.fillUserInfo(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                ""
+        );
+        checkoutPage.clickContinue();
+
+        Assertions.assertEquals(
+                "Error: Postal Code is required",
+                checkoutPage.getErrorMessage(),
+                "Ошибка валидации ZIP (postal) code не отображается!"
+        );
+
+    }
 }
