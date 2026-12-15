@@ -19,6 +19,7 @@ public class CheckoutPage {
     private final By lastNameField = By.cssSelector("[data-test='lastName']");
     private final By zipField = By.cssSelector("[data-test='postalCode']");
     private final By continueButton = By.cssSelector("[data-test='continue']");
+    private final By errorMessage = By.cssSelector("[data-test='error']");
 
     /**
      * Заполняет форму информации о покупателе.
@@ -43,6 +44,17 @@ public class CheckoutPage {
                 ExpectedConditions.elementToBeClickable(continueButton)
         );
         button.click();
+    }
+
+    /**
+     * «Boзвращает тeкcт οшибки валидации на фοрмe сheckout.︃ Ждёт пoявления ошибки дo 10 секунд.»
+     */
+    public String getErrorMessage (){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement error = wait.until(
+                ExpectedConditions.presenceOfElementLocated(errorMessage)
+        );
+        return error.getText();
     }
 
 }

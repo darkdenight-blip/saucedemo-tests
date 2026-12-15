@@ -5,6 +5,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Driver {
     // Храним экземпляр драйвера. Пока статичен.
     private static WebDriver driver;
@@ -19,8 +22,12 @@ public class Driver {
             ChromeOptions options = new ChromeOptions();
 
             // options.addArguments("--headless");строка для headless-режима в будущем пайплайне.
-
             options.addArguments("--start-maximized"); // Разворачиваем на весь экран
+            Map<String, Object> prefs = new HashMap<>();
+            prefs.put("credentials_enable_service", false);
+            prefs.put("profile.password_manager_enabled", false);
+            prefs.put("profile.password_manager_leak_detection", false);
+            options.setExperimentalOption("prefs", prefs);
 
             // 3. Запускаем браузер с нашими настройками
             driver = new ChromeDriver(options);
