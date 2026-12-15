@@ -26,7 +26,6 @@ public class CheckoutNegativeTests {
         inventoryPage = new InventoryPage(driver);
 
         String productName = inventoryPage.getFirstProductName();
-        inventoryPage.addToCartFirstProduct();
         inventoryPage.goToCart();
 
         CartPage cartPage = new CartPage(driver);
@@ -72,7 +71,7 @@ public class CheckoutNegativeTests {
         Assertions.assertEquals(
                 "Error: Last Name is required",
                 checkoutPage.getErrorMessage(),
-                "Ошибка валидации Second Name не отображается!"
+                "Ошибка валидации Last Name не отображается!"
         );
 
     }
